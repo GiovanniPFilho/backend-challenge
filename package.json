@@ -1,0 +1,49 @@
+{
+  "name": "distributed-wagering-processor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": "1.x"
+  },
+  "scripts": {
+    "start": "bun src/main.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test tests/unit",
+    "test:unit": "bun test tests/unit",
+    "test:integration": "bun test --timeout 90000 tests/integration",
+    "test:security": "bun test tests/unit/security.test.ts tests/integration/security.test.ts tests/integration/rate-limit.test.ts",
+    "test:concurrency": "bun test --timeout 90000 tests/integration/concurrency.test.ts tests/integration/recovery.test.ts tests/integration/messaging.test.ts",
+    "test:all": "bun run check && bun run test:unit && bun run test:integration",
+    "migrate": "bun scripts/migrate.ts up",
+    "migrate:down": "bun scripts/migrate.ts down",
+    "queues:init": "bun scripts/queues.ts",
+    "demo": "bun scripts/demo.ts",
+    "format": "prettier --write src tests scripts package.json tsconfig.json docker-compose.yml",
+    "format:check": "prettier --check src tests scripts package.json tsconfig.json docker-compose.yml"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.1000.0",
+    "@mikro-orm/core": "6.6.19",
+    "@mikro-orm/postgresql": "6.6.19",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "decimal.js": "^10.6.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.8.0",
+    "jose": "^6.1.0",
+    "pino": "^10.1.0",
+    "prom-client": "^15.1.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "@types/express": "^5.0.0",
+    "prettier": "3.6.2",
+    "typescript": "^5.9.0"
+  }
+}
